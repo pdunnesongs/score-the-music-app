@@ -1,7 +1,7 @@
 // Score The Music service worker: keeps the app itself (code, music font, sound bank)
 // so it opens with no connection. Saved songs already live in the device's IndexedDB.
 // Calls to the engine (transcribe, export, scan, health) are never cached.
-const CACHE = 'stm-app-6885a71aba';
+const CACHE = 'stm-app-1e6ea9243f';
 const OMR_RUNTIME = 'stm-omr-runtime';   // kept by src/offline/phoneScan.ts, never versioned
 const SCOPE = new URL(self.registration.scope).pathname;           // e.g. /app/
 
@@ -46,6 +46,7 @@ self.addEventListener('fetch', (e) => {
   // scanning ready" put in its own cache (stm-omr-runtime), which survives app updates.
   // the reader's models (~150 MB, in parts): straight from the network; the app keeps them itself
   if (url.pathname.startsWith(SCOPE + 'omr/models/')) return;
+  if (url.pathname === SCOPE + 'version.json') return;   // the newest app's build: always the network
   if (url.pathname.startsWith(SCOPE + 'omr/')) {
     e.respondWith(fetch(req).then(async (r) => {
       if (r.ok && (await caches.has(OMR_RUNTIME))) (await caches.open(OMR_RUNTIME)).put(req.url, r.clone());
