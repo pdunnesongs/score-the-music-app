@@ -1,7 +1,7 @@
 // Score The Music service worker: keeps the app itself (code, music font, sound bank)
 // so it opens with no connection. Saved songs already live in the device's IndexedDB.
 // Calls to the engine (transcribe, export, scan, health) are never cached.
-const CACHE = 'stm-app-2680ca8622';
+const CACHE = 'stm-app-45ae5ed407';
 const OMR_RUNTIME = 'stm-omr-runtime';   // kept by src/offline/phoneScan.ts, never versioned
 const SCOPE = new URL(self.registration.scope).pathname;           // e.g. /app/
 
